@@ -15,14 +15,13 @@ python -m venv .venv
 # Windows: .venv\\Scripts\\activate
 # macOS/Linux: source .venv/bin/activate
 python -m pip install -e .
+python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 python -m inrg synthetic-demo --config configs/synthetic_demo.toml --output-dir synthetic_run
 ```
 
-To regenerate the four composite simulation figures, install the optional figure dependency and run:
+To regenerate the four composite simulation figures, run:
 
 ```bash
-python -m pip install -e ".[figures]"
 python -m inrg figures --config configs/synthetic_demo.toml --output-dir figure_run
 ```
-
