@@ -1,0 +1,5 @@
+locus_id,gene,essential,role,variant_class
+SYN_KRAS_G12,KRAS,true,resistance,snv
+SYN_BRAF_V600,BRAF,true,resistance,snv
+SYN_EGFR_ECD,EGFR,true,resistance,snv
+SYN_CONTROL_01,CONTROL,false,negative_control,not_applicable
