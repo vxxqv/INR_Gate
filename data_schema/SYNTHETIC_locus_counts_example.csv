@@ -1,0 +1,4 @@
+patient_id,sample_id,locus_id,unique_duplex_molecules,mutant_duplex_molecules,detection_efficiency_lower_bound,allelic_factor_lower_bound,allelic_mapping_supported,locus_qc_pass,subthreshold_evidence_present
+SYN_P001,SYN_BASELINE_001,SYN_KRAS_G12,1200,0,0.90,0.50,true,true,false
+SYN_P001,SYN_BASELINE_001,SYN_BRAF_V600,1200,0,0.90,0.50,true,true,false
+SYN_P001,SYN_BASELINE_001,SYN_EGFR_ECD,1200,0,0.90,0.50,true,true,false
