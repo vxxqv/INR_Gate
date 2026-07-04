@@ -13,6 +13,12 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install package
-        run: python -m pip install -e .
+        run: |
+          PROJECT_DIR="$(dirname "$(find . -maxdepth 3 -name pyproject.toml -print -quit)")"
+          test -n "$PROJECT_DIR" && test -f "$PROJECT_DIR/pyproject.toml"
+          python -m pip install -e "$PROJECT_DIR"
       - name: Run tests
-        run: python -m unittest discover -s tests -v
+        run: |
+          PROJECT_DIR="$(dirname "$(find . -maxdepth 3 -name pyproject.toml -print -quit)")"
+          test -n "$PROJECT_DIR" && test -d "$PROJECT_DIR/tests"
+          python -m unittest discover -s "$PROJECT_DIR/tests" -v
