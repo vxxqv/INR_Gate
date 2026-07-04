@@ -1,0 +1,27 @@
+# Deliberately invalid until every zero placeholder is replaced by a locked,
+# assay-validated value. The loader rejects this file unchanged.
+[project]
+analysis_id = "REPLACE_WITH_FROZEN_ANALYSIS_ID"
+synthetic_data = false
+reference_build = "REPLACE_WITH_ARTICLE_MATCHED_BUILD"
+
+[certificate]
+# Replace with prospectively justified, protocol-frozen values. Do not copy
+# the synthetic demo's 10% threshold or 20%/80% allocation without validation.
+simultaneous_confidence_level = 0.95
+illustrative_clone_fraction_threshold = 0.0
+alpha_allocation = "bonferroni"
+tumor_fraction_alpha_share = 0.0
+model = "binomial"
+beta_binomial_rho = 0.0
+min_unique_molecules = 0
+min_shedding_markers = 0
+min_shedding_unique_molecules = 0
+min_shedding_mutant_molecules = 0
+require_all_essential_loci = true
+
+[analysis]
+outcome_column = "objective_response"
+permutation_iterations = 10000
+random_seed = 0
+decision_thresholds = [0.10, 0.20, 0.30, 0.40, 0.50]
