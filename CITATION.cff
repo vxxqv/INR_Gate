@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the versioned release."
+title: "INR-Gate: Informative-Negative Rechallenge Gate"
+abstract: >-
+  Research-only reference implementation and deterministic synthetic simulation
+  framework for qualifying a plasma ctDNA non-detection before anti-EGFR
+  rechallenge in metastatic colorectal cancer.
+type: software
+version: 1.0.0
+authors:
+  - given-names: Vivaan
+    family-names: Patni
+    orcid: "https://orcid.org/0009-0005-1859-5107"
+repository-code: "https://github.com/vxxqv/INR_Gate"
+url: "https://github.com/vxxqv/INR_Gate"
+keywords:
+  - circulating tumor DNA
+  - liquid biopsy
+  - metastatic colorectal cancer
+  - anti-EGFR rechallenge
+  - statistical simulation
