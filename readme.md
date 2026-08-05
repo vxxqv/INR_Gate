@@ -1,6 +1,6 @@
 # INR-Gate
 
-Research-only reference code for the Informative-Negative Rechallenge Gate (INR-Gate), a statistical simulation framework for interpreting a plasma ctDNA result with no covered anti-EGFR resistance SNV/indel detected in metastatic colorectal cancer.
+Python reference code for the Informative-Negative Rechallenge Gate (INR-Gate), a statistical simulation framework for interpreting a plasma ctDNA result with no covered anti-EGFR resistance SNV/indel detected in metastatic colorectal cancer.
 
 ## Important scope
 
