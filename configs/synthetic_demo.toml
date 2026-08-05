@@ -1,0 +1,25 @@
+[project]
+analysis_id = "INR_GATE_SYNTHETIC_DEMO"
+synthetic_data = true
+reference_build = "SYNTHETIC_NOT_A_GENOME_BUILD"
+
+[certificate]
+# Illustrative simulation settings only; neither the 10% clone threshold nor
+# the 20%/80% alpha split is clinically validated.
+simultaneous_confidence_level = 0.95
+illustrative_clone_fraction_threshold = 0.10
+alpha_allocation = "bonferroni"
+tumor_fraction_alpha_share = 0.20
+model = "binomial"
+beta_binomial_rho = 0.0
+min_unique_molecules = 100
+min_shedding_markers = 1
+min_shedding_unique_molecules = 100
+min_shedding_mutant_molecules = 3
+require_all_essential_loci = true
+
+[analysis]
+outcome_column = "objective_response"
+permutation_iterations = 500
+random_seed = 20260721
+decision_thresholds = [0.10, 0.20, 0.30, 0.40, 0.50, 0.60]
