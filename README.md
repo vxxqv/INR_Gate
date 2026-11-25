@@ -1,5 +1,7 @@
 # INR-Gate
 
+[Synthetic research release](https://github.com/vxxqv/INR_Gate/releases/tag/v1.0.0)
+
 Python reference code for the Informative-Negative Rechallenge Gate (INR-Gate), a statistical simulation framework for interpreting a plasma ctDNA result with no covered anti-EGFR resistance SNV/indel detected in metastatic colorectal cancer.
 
 ## Important scope
@@ -25,3 +27,7 @@ To regenerate the four composite simulation figures, run:
 ```bash
 python -m inrg figures --config configs/synthetic_demo.toml --output-dir figure_run
 ```
+
+## License
+
+The [MIT License](LICENSE) covers project-authored source code and its software documentation. Synthetic examples retain their existing attribution and scope.
