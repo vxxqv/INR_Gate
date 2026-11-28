@@ -1,5 +1,9 @@
 # INR-Gate
 
+[![Repository checks](https://github.com/vxxqv/INR_Gate/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/vxxqv/INR_Gate/actions/workflows/tests.yml)
+
+[Verification and examples](docs/verification.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+
 [Synthetic research release](https://github.com/vxxqv/INR_Gate/releases/tag/v1.0.0)
 
 Python reference code for the Informative-Negative Rechallenge Gate (INR-Gate), a statistical simulation framework for interpreting a plasma ctDNA result with no covered anti-EGFR resistance SNV/indel detected in metastatic colorectal cancer.
