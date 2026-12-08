@@ -3,6 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
+from inrg.bounds import one_sided_binomial_lower_bound
 from inrg.certificate import certify_patients
 from inrg.config import load_config
 from inrg.io import DataContractError, read_csv_rows
@@ -59,6 +60,38 @@ class CertificateTests(unittest.TestCase):
             results, _ = certify_patients(patients, loci, shedding, manifest, self.config)
         patient = next(row for row in results if row["patient_id"] == "SYN_P001")
         self.assertTrue(patient["certified"])
+
+    def test_anchor_with_zero_support_still_counts_toward_multiplicity(self):
+        with tempfile.TemporaryDirectory() as directory:
+            patients, loci, shedding, manifest = self._inputs(directory)
+            first = shedding[0]
+            patient_id = first["patient_id"]
+            first.update(
+                unique_duplex_molecules="100",
+                mutant_duplex_molecules="3",
+                anchor_allelic_factor_upper_bound="1",
+                anchor_detection_efficiency_upper_bound="1",
+            )
+            second = dict(first, marker_id="SYN_ANCHOR_OTHER", mutant_duplex_molecules="0")
+            others = [row for row in shedding if row["patient_id"] != patient_id]
+            for ordered in ([first, second], [second, first]):
+                with self.subTest(order=[row["marker_id"] for row in ordered]):
+                    results, _ = certify_patients(patients, loci, [*others, *ordered], manifest, self.config)
+                    patient = next(row for row in results if row["patient_id"] == patient_id)
+                    expected = one_sided_binomial_lower_bound(
+                        3, 100, self.config.certificate.tumor_fraction_alpha / 2
+                    )
+                    self.assertAlmostEqual(patient["tumor_fraction_lower_bound"], expected, places=11)
+                    self.assertLess(patient["tumor_fraction_lower_bound"], 0.004)
+
+    def test_duplicate_anchor_id_forces_abstention(self):
+        with tempfile.TemporaryDirectory() as directory:
+            patients, loci, shedding, manifest = self._inputs(directory)
+            first = shedding[0]
+            results, _ = certify_patients(patients, loci, [*shedding, dict(first)], manifest, self.config)
+        patient = next(row for row in results if row["patient_id"] == first["patient_id"])
+        self.assertFalse(patient["certified"])
+        self.assertIn("missing_or_duplicate_prespecified_anchor_id", patient["reasons"])
 
     def test_unsupported_anchor_variant_class_forces_abstention(self):
         with tempfile.TemporaryDirectory() as directory:
