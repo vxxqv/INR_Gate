@@ -100,13 +100,34 @@ def binomial_probability_at_least(k: int, n: int, probability: float) -> float:
         return 0.0
     if probability == 1.0:
         return 1.0
-    term = math.exp(n * math.log1p(-probability))
-    cumulative = term
-    ratio = probability / (1.0 - probability)
-    for x in range(0, k - 1):
-        term *= (n - x) / (x + 1) * ratio
-        cumulative += term
-    return min(1.0, max(0.0, 1.0 - cumulative))
+
+    # Start at the tail boundary, not at zero successes. Sum away from the
+    # mode on a relative scale so even a very small starting PMF is usable.
+    log_p = math.log(probability)
+    log_q = math.log1p(-probability)
+    right = k > n * probability
+    x = k if right else k - 1
+    log_mass = (
+        math.lgamma(n + 1) - math.lgamma(x + 1) - math.lgamma(n - x + 1)
+        + x * log_p + (n - x) * log_q
+    )
+    term = total = 1.0
+    if right:
+        odds = probability / (1.0 - probability)
+        for j in range(x, n):
+            term *= (n - j) / (j + 1) * odds
+            if term == 0.0:
+                break
+            total += term
+    else:
+        inverse_odds = (1.0 - probability) / probability
+        for j in range(x, 0, -1):
+            term *= j / (n - j + 1) * inverse_odds
+            if term == 0.0:
+                break
+            total += term
+    log_tail = min(0.0, log_mass + math.log(total))
+    return math.exp(log_tail) if right else -math.expm1(log_tail)
 
 
 def one_sided_binomial_lower_bound(successes: int, total: int, alpha: float) -> float:
@@ -128,4 +149,4 @@ def one_sided_binomial_lower_bound(successes: int, total: int, alpha: float) -> 
             high = mid
         if high - low <= 1e-12:
             break
-    return high
+    return low
