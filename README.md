@@ -4,7 +4,9 @@
 
 [Verification and examples](docs/verification.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
-[Synthetic research release](https://github.com/vxxqv/INR_Gate/releases/tag/v1.0.0)
+[Latest research release](https://github.com/vxxqv/INR_Gate/releases/latest) · [Zenodo archive (all versions)](https://doi.org/10.5281/zenodo.21955068)
+
+The [original v1.0.0 archive](https://doi.org/10.5281/zenodo.21955069) is the source of the original figure simulations. The v1.0.1 patch corrects the marker-derived tumor-fraction bound without changing the figure simulation outputs.
 
 Python reference code for the Informative-Negative Rechallenge Gate (INR-Gate), a statistical simulation framework for interpreting a plasma ctDNA result with no covered anti-EGFR resistance SNV/indel detected in metastatic colorectal cancer.
 
