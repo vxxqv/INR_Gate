@@ -33,7 +33,7 @@ class EndToEndTests(unittest.TestCase):
         self.assertEqual(len(rows), 48)
         self.assertTrue(all(row["patient_id"].startswith("SYN_") for row in rows))
         self.assertTrue(metadata["synthetic_data"])
-        self.assertEqual(metadata["software_version"], "0.2.0")
+        self.assertEqual(metadata["software_version"], "1.0.1")
         self.assertEqual(metadata["certificate_scope"]["supported_variant_classes"], ["indel", "snv"])
         self.assertTrue(metadata["certificate_scope"]["required_anchor_clonality_copy_number_supported"])
         self.assertTrue(

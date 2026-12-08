@@ -34,6 +34,22 @@ class BoundTests(unittest.TestCase):
         self.assertGreater(lower, 0.0)
         self.assertAlmostEqual(binomial_probability_at_least(20, 200, lower), alpha, places=8)
 
+    def test_high_depth_lower_bound_matches_independent_reference(self):
+        # Reference values from high-precision inversion of the binomial upper tail.
+        for successes, total, expected in (
+            (800, 4000, 0.185465071438882),
+            (2000, 10000, 0.190764771871400),
+        ):
+            with self.subTest(successes=successes, total=total):
+                self.assertAlmostEqual(
+                    one_sided_binomial_lower_bound(successes, total, 0.01), expected, places=10
+                )
+
+    def test_binomial_tail_preserves_small_probabilities(self):
+        self.assertAlmostEqual(binomial_probability_at_least(1, 100, 1e-20) / 1e-18, 1.0, places=13)
+        self.assertAlmostEqual(binomial_probability_at_least(8, 8, 0.1) / 1e-8, 1.0, places=13)
+        self.assertAlmostEqual(binomial_probability_at_least(800, 4000, 0.2), 0.506307614400190, places=9)
+
 
 if __name__ == "__main__":
     unittest.main()

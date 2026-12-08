@@ -6,14 +6,17 @@ abstract: >-
   framework for qualifying a plasma ctDNA non-detection before anti-EGFR
   rechallenge in metastatic colorectal cancer.
 type: software
-version: 1.0.0
-doi: "10.5281/zenodo.21955069"
+version: 1.0.1
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.21955068"
+    description: "Zenodo concept DOI (all versions)"
 authors:
   - given-names: Vivaan
     family-names: Patni
     orcid: "https://orcid.org/0009-0005-1859-5107"
 repository-code: "https://github.com/vxxqv/INR_Gate"
-url: "https://github.com/vxxqv/INR_Gate"
+url: "https://github.com/vxxqv/INR_Gate/releases/tag/v1.0.1"
 keywords:
   - circulating tumor DNA
   - liquid biopsy

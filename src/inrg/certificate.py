@@ -58,15 +58,20 @@ def _derive_tumor_fraction_lower_bound(
     marker_rows: list[dict],
     config: RunConfig,
 ) -> tuple[float | None, float | None, str, str, int, list[str]]:
-    """Derive a simultaneous conservative shedding lower bound from tumor anchors."""
+    """Derive a shedding lower bound from the complete prespecified anchor set."""
     cfg = config.certificate
     reasons: list[str] = []
     eligible: list[dict] = []
+    anchor_ids: set[str] = set()
     for row in marker_rows:
-        marker_id = str(row["marker_id"]).strip() or "unnamed_anchor"
+        marker_id = str(row["marker_id"]).strip()
         if str(row["sample_id"]).strip() != sample_id:
             reasons.append(f"{marker_id}:sample_mismatch")
             continue
+        if not marker_id or marker_id in anchor_ids:
+            reasons.append("missing_or_duplicate_prespecified_anchor_id")
+            return None, None, "unavailable", "unavailable", 0, reasons
+        anchor_ids.add(marker_id)
         marker_qc = parse_bool(row["marker_qc_pass"], f"{patient_id}.{marker_id}.marker_qc_pass")
         confidence = str(row["tissue_marker_confidence"]).strip().lower()
         variant_class = str(row["anchor_variant_class"]).strip().lower()
@@ -107,7 +112,9 @@ def _derive_tumor_fraction_lower_bound(
         reasons.append("insufficient_tumor_informed_anchor_evidence")
         return None, None, "unavailable", "unavailable", len(eligible), reasons
 
-    per_anchor_alpha = cfg.tumor_fraction_alpha / len(eligible)
+    # Keep the full same-specimen anchor family in the denominator, even
+    # when an anchor is later excluded for QC or low mutant support.
+    per_anchor_alpha = cfg.tumor_fraction_alpha / len(anchor_ids)
     lower_bounds: list[float] = []
     for row in eligible:
         marker_id = str(row["marker_id"]).strip()
